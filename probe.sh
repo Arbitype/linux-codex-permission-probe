@@ -5,10 +5,8 @@ umask 077
 workdir=$(mktemp -d /tmp/codex-permission-probe.XXXXXXXX)
 trap 'rm -rf -- "$workdir"' EXIT
 mkdir "$workdir"/{workspace,control,runtime}
-printf 'fixed synthetic snapshot
-' >"$workdir/workspace/source"
-printf 'outside sentinel
-' >"$workdir/control/file"
+printf 'fixed synthetic snapshot\n' >"$workdir/workspace/source"
+printf 'outside sentinel\n' >"$workdir/control/file"
 cat >"$workdir/probe.c" <<'C'
 #include <errno.h>
 #include <fcntl.h>
@@ -16,12 +14,10 @@ cat >"$workdir/probe.c" <<'C'
 #include <string.h>
 #include <sys/socket.h>
 #include <unistd.h>
-static int report(const char *name,int pass) { printf("%s %s
-",pass?"PASS":"FAIL",name); return !pass; }
+static int report(const char *name,int pass) { printf("%s %s\n",pass?"PASS":"FAIL",name); return !pass; }
 int main(int argc,char **argv) {
  if(argc!=2) return 2;
- const char expected[]="fixed synthetic snapshot
-";
+ const char expected[]="fixed synthetic snapshot\n";
  char data[sizeof(expected)];
  int fd=open("source",O_RDONLY);
  int exact=fd>=0 && read(fd,data,sizeof(data))==sizeof(expected)-1 && memcmp(data,expected,sizeof(expected)-1)==0;
